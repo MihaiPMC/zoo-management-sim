@@ -20,7 +20,7 @@ function(copy_files)
         add_custom_command(
             TARGET ${PROJECT_NAME} POST_BUILD
             COMMENT "Copying directory ${dir}..."
-            COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+            COMMAND ${CMAKE_COMMAND} -E copy_directory
             ${CMAKE_SOURCE_DIR}/${dir} $<TARGET_FILE_DIR:${PROJECT_NAME}>/${dir})
             # ${CMAKE_CURRENT_BINARY_DIR}/${dir})
     endforeach()

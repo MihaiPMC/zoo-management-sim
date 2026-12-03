@@ -14,7 +14,7 @@ set(DESTINATION_DIR "${BIN_DIR}" CACHE STRING "Installation destination director
 include(cmake/Options.cmake)
 
 # Ensure required directories exist
-file(MAKE_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/assets)
+file(MAKE_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 # Collect source files
 file(GLOB_RECURSE PROJECT_SOURCES "src/*.cpp" "include/*.cpp")
@@ -71,11 +71,10 @@ include(cmake/CompilerFlags.cmake)
 
 # Setup asset copying
 include(cmake/CopyHelper.cmake)
-copy_files(DIRECTORY assets)
+copy_files(DIRECTORY images fonts)
 
 # Set working directory for Visual Studio
 set_property(TARGET ${PROJECT_NAME} PROPERTY VS_DEBUGGER_WORKING_DIRECTORY $<TARGET_FILE_DIR:${PROJECT_NAME}>)
 
 # Installation configuration
 install(TARGETS ${PROJECT_NAME} DESTINATION ${DESTINATION_DIR})
-install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/assets" DESTINATION ${DESTINATION_DIR} FILES_MATCHING PATTERN "*.*")
